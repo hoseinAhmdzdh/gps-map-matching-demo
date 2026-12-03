@@ -6,12 +6,12 @@ const BASE_TIMESTAMP = 1_735_689_600;
 // Coordinates are [longitude, latitude], as required by GeoJSON and OSRM.
 export const SAMPLE_TRACE = [
   { coordinates: [13.37815, 52.51648], timestamp: BASE_TIMESTAMP, radius: 35 },
-  { coordinates: [13.38015, 52.51693], timestamp: BASE_TIMESTAMP + 180, radius: 35 },
+  { coordinates: [13.38015, 52.51693], timestamp: BASE_TIMESTAMP + 30, radius: 35 },
   { coordinates: [13.38245, 52.51682], timestamp: BASE_TIMESTAMP + 60, radius: 35 },
   { coordinates: [13.38480, 52.51728], timestamp: BASE_TIMESTAMP + 90, radius: 35 },
   { coordinates: [13.38705, 52.51713], timestamp: BASE_TIMESTAMP + 120, radius: 35 },
   { coordinates: [13.38945, 52.51758], timestamp: BASE_TIMESTAMP + 150, radius: 35 },
-  { coordinates: [13.39160, 52.51742], timestamp: BASE_TIMESTAMP + 30, radius: 35 },
+  { coordinates: [13.39160, 52.51742], timestamp: BASE_TIMESTAMP + 180, radius: 35 },
   { coordinates: [13.39345, 52.51782], timestamp: BASE_TIMESTAMP + 210, radius: 35 }
 ];
 
