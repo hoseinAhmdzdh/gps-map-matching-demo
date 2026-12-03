@@ -4,6 +4,12 @@ A small, reproducible demo of **GPS map matching**: noisy location samples are s
 
 The sample trace is synthetic and intended for demonstration. It is not collected from a real person, vehicle, or employer system.
 
+## Visual overview
+
+![Conceptual preview of raw GPS observations and a matched road path](./docs/demo-preview.svg)
+
+[View the map-matching flow diagram](./docs/map-matching-flow.svg). The preview above is an explanatory illustration, not a screenshot or a captured OSRM response.
+
 ## What this demonstrates
 
 - The difference between raw GPS observations and a road-snapped matched trace
