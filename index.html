@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101820" />
+    <meta name="description" content="An interactive demonstration of GPS map matching with OSRM." />
+    <title>GPS Map Matching — Raw trace to road network</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="preconnect" href="https://tile.openstreetmap.org" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="GPS Map Matching demo home">
+          <span class="brand-mark" aria-hidden="true">⌁</span>
+          <span>FIELD NOTES <span class="brand-muted">/ ROUTING</span></span>
+        </a>
+        <span class="topbar-tag">INTERACTIVE ENGINEERING DEMO</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">LOCATION SYSTEMS · MAP MATCHING</p>
+        <h1>GPS points rarely<br /><span>tell the whole story.</span></h1>
+        <p class="lede">
+          A GPS receiver reports where it thinks it is. Map matching uses the
+          road network and the sequence of observations to infer a plausible path.
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="Map matching workspace">
+        <div class="map-panel">
+          <div class="map-heading">
+            <div>
+              <p class="eyebrow">BERLIN · SYNTHETIC TRACE</p>
+              <h2>Observed vs. matched</h2>
+            </div>
+            <div class="map-actions">
+              <button id="run-match" class="run-button" type="button">
+                <span aria-hidden="true">↗</span> Run map matching
+              </button>
+            </div>
+          </div>
+          <div id="map" role="application" aria-label="Map showing raw GPS observations and matched road geometry"></div>
+          <div class="legend" aria-label="Map legend">
+            <span><i class="legend-dot raw"></i> Raw GPS observations</span>
+            <span><i class="legend-line matched"></i> OSRM matched geometry</span>
+          </div>
+        </div>
+
+        <aside class="details-panel">
+          <div class="status-row">
+            <span class="eyebrow">REQUEST STATUS</span>
+            <span id="status-pill" class="status-pill idle">NOT RUN</span>
+          </div>
+          <p id="status-message" class="status-message">
+            The trace is ready. Run matching to request a road-network path.
+          </p>
+          <div class="metric-grid">
+            <div class="metric">
+              <span class="metric-label">OBSERVATIONS</span>
+              <strong id="observation-count">8</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">MATCHED POINTS</span>
+              <strong id="matched-count">—</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">MATCH CONFIDENCE</span>
+              <strong id="confidence">—</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">MATCHED SEGMENTS</span>
+              <strong id="segment-count">—</strong>
+            </div>
+          </div>
+          <div class="request-info">
+            <p class="eyebrow">WHAT THE REQUEST CONTAINS</p>
+            <ul>
+              <li>Longitude / latitude pairs</li>
+              <li>Unix timestamps in seconds</li>
+              <li>Per-observation GPS accuracy radius</li>
+              <li>Driving profile and GeoJSON geometry</li>
+            </ul>
+          </div>
+          <p class="disclaimer">
+            Synthetic observations. The matched line is returned by the OSRM
+            demo service; it is not a guaranteed reconstruction of the true trip.
+          </p>
+        </aside>
+      </section>
+
+      <section class="explain">
+        <div>
+          <p class="eyebrow">THE IMPORTANT DISTINCTION</p>
+          <h2>Snapping a point is not<br />the same as matching a trace.</h2>
+        </div>
+        <p>
+          A nearest-road lookup considers a location in isolation. Map matching
+          considers the sequence: where observations occurred, how much time
+          passed, and which road transitions make sense together. That context
+          helps distinguish a plausible route from a collection of individually
+          nearby roads.
+        </p>
+      </section>
+
+      <footer class="footer">
+        <span>Built with Leaflet + OSRM Match API</span>
+        <span>Map data © OpenStreetMap contributors</span>
+        <a href="https://github.com/hoseinAhmdzdh/gps-map-matching-demo" target="_blank" rel="noreferrer">SOURCE ↗</a>
+      </footer>
+    </main>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
