@@ -14,7 +14,7 @@ The sample trace is synthetic and intended for demonstration. It is not collecte
 
 - The difference between raw GPS observations and a road-snapped matched trace
 - A real request to the OSRM Match API (not a hand-drawn replacement route)
-- Timestamp and per-point GPS accuracy radius parameters
+- Timestamp and per-point GPS uncertainty (radius) parameters
 - Handling of unmatched traces, API failures, and malformed responses
 - A small test suite for request construction and response parsing
 
@@ -34,7 +34,7 @@ Click **Run map matching** to send the sample trace to the public OSRM demo serv
 ## How it works
 
 1. The app loads a deterministic synthetic trace around central Berlin.
-2. Each observation contains longitude, latitude, a Unix timestamp, and an accuracy radius.
+2. Each observation contains longitude, latitude, a Unix timestamp, and a 35 m uncertainty radius. The 35 m value is illustrative; it is not measured device accuracy.
 3. The browser builds an OSRM Match API request with GeoJSON geometry.
 4. The response's matching geometries are drawn separately from the original observations.
 
@@ -48,7 +48,7 @@ The demo uses:
 https://router.project-osrm.org/match/v1/driving/{coordinates}
 ```
 
-with `geometries=geojson`, `overview=full`, `steps=false`, `tidy=true`, per-point `radiuses`, and Unix `timestamps`.
+with `geometries=geojson`, `overview=full`, `steps=false`, `tidy=true`, per-point `radiuses`, and Unix `timestamps`. OSRM interprets each radius as a standard deviation for GPS precision, so the demo's 35 m value is a configurable synthetic assumption, not a sensor measurement.
 
 ## Important limitations
 
