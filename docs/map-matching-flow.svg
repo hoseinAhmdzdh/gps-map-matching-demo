@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">GPS map matching flow</title>
+  <desc id="desc">Synthetic GPS observations with timestamps and accuracy radiuses are sent to the OSRM Match API, which uses the road network to return one or more plausible matched geometries.</desc>
+  <rect width="1200" height="360" rx="18" fill="#101820"/>
+  <g font-family="Inter,Arial,sans-serif">
+    <text x="54" y="58" fill="#91a5b3" font-size="15" font-weight="700" letter-spacing="3">FROM OBSERVATIONS TO A PLAUSIBLE ROUTE</text>
+    <rect x="54" y="100" width="300" height="190" rx="12" fill="#172832" stroke="#385064"/>
+    <text x="80" y="137" fill="#f0f4f6" font-size="20" font-weight="700">1. GPS trace</text>
+    <path d="M92 224 L145 195 L190 211 L238 163 L300 181" fill="none" stroke="#e99a61" stroke-width="3" stroke-dasharray="7 7"/>
+    <g fill="#f5a66b" stroke="#8b451f" stroke-width="2">
+      <circle cx="92" cy="224" r="7"/><circle cx="145" cy="195" r="7"/><circle cx="190" cy="211" r="7"/><circle cx="238" cy="163" r="7"/><circle cx="300" cy="181" r="7"/>
+    </g>
+    <text x="80" y="264" fill="#aab7c0" font-size="13">Coordinates · time · accuracy</text>
+    <path d="M374 195 H444" stroke="#7894a8" stroke-width="2.5" fill="none"/>
+    <path d="M435 186 L445 195 L435 204" stroke="#7894a8" stroke-width="2.5" fill="none"/>
+    <rect x="465" y="100" width="270" height="190" rx="12" fill="#1c2b36" stroke="#49657a"/>
+    <text x="491" y="137" fill="#f0f4f6" font-size="20" font-weight="700">2. OSRM Match</text>
+    <text x="491" y="180" fill="#9dc5e7" font-size="16" font-weight="700">Trace + road network</text>
+    <text x="491" y="211" fill="#aab7c0" font-size="13">Sequence-aware inference</text>
+    <text x="491" y="236" fill="#aab7c0" font-size="13">May split unmatched sections</text>
+    <path d="M755 195 H825" stroke="#7894a8" stroke-width="2.5" fill="none"/>
+    <path d="M816 186 L826 195 L816 204" stroke="#7894a8" stroke-width="2.5" fill="none"/>
+    <rect x="846" y="100" width="300" height="190" rx="12" fill="#172832" stroke="#385064"/>
+    <text x="872" y="137" fill="#f0f4f6" font-size="20" font-weight="700">3. Matched geometry</text>
+    <g stroke="#536a79" stroke-width="2" fill="none" opacity=".8">
+      <path d="M878 174 H1113 M878 208 H1113 M878 242 H1113 M908 154 V258 M973 154 V258 M1038 154 V258 M1098 154 V258"/>
+    </g>
+    <path d="M888 228 C920 222 926 177 966 183 S1020 230 1049 202 S1080 174 1110 183" fill="none" stroke="#6ca9e4" stroke-width="6" stroke-linecap="round"/>
+    <text x="872" y="274" fill="#aab7c0" font-size="13">Road-constrained route estimate</text>
+  </g>
+</svg>
