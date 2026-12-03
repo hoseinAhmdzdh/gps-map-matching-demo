@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">GPS map matching demo visual preview</title>
+  <desc id="desc">Conceptual preview showing orange raw GPS observations and a blue road-constrained matched line over a schematic street grid. This is an explanatory illustration, not a screenshot or measured API result.</desc>
+  <rect width="1200" height="650" rx="20" fill="#101820"/>
+  <text x="62" y="68" fill="#91a5b3" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">LOCATION SYSTEMS / MAP MATCHING</text>
+  <text x="62" y="126" fill="#f0f4f6" font-family="Arial,sans-serif" font-size="42" font-weight="700">Observed GPS vs. inferred road path</text>
+  <rect x="62" y="162" width="1076" height="420" rx="14" fill="#e8ece8"/>
+  <g stroke="#c3cbc7" stroke-width="13" fill="none" opacity=".8">
+    <path d="M100 260 H1090 M100 355 H1090 M100 450 H1090 M220 190 V550 M400 190 V550 M580 190 V550 M760 190 V550 M940 190 V550"/>
+  </g>
+  <g stroke="#fff" stroke-width="3" fill="none" opacity=".9">
+    <path d="M100 260 H1090 M100 355 H1090 M100 450 H1090 M220 190 V550 M400 190 V550 M580 190 V550 M760 190 V550 M940 190 V550"/>
+  </g>
+  <path d="M150 470 L290 402 L390 435 L510 340 L640 365 L755 285 L870 320 L1030 230" fill="none" stroke="#d97839" stroke-width="5" stroke-dasharray="12 12" opacity=".95"/>
+  <g fill="#f5a66b" stroke="#8b451f" stroke-width="4">
+    <circle cx="150" cy="470" r="11"/><circle cx="290" cy="402" r="11"/><circle cx="390" cy="435" r="11"/><circle cx="510" cy="340" r="11"/><circle cx="640" cy="365" r="11"/><circle cx="755" cy="285" r="11"/><circle cx="870" cy="320" r="11"/><circle cx="1030" cy="230" r="11"/>
+  </g>
+  <path d="M150 450 C215 448 244 355 315 355 H405 C455 355 462 307 510 307 H590 C650 307 655 260 710 260 H790 C845 260 850 307 910 307 H1028" fill="none" stroke="#3179bd" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="82" y="510" width="320" height="48" rx="8" fill="#172832"/>
+  <circle cx="108" cy="534" r="7" fill="#f5a66b"/>
+  <text x="128" y="540" fill="#edf2f4" font-family="Arial,sans-serif" font-size="16">Raw observations</text>
+  <rect x="420" y="510" width="330" height="48" rx="8" fill="#172832"/>
+  <path d="M447 534 H470" stroke="#6ca9e4" stroke-width="6" stroke-linecap="round"/>
+  <text x="488" y="540" fill="#edf2f4" font-family="Arial,sans-serif" font-size="16">Matched geometry</text>
+  <text x="790" y="540" fill="#4d5e66" font-family="Arial,sans-serif" font-size="13">Conceptual illustration · not live output</text>
+</svg>
